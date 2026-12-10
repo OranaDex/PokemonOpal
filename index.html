@@ -654,7 +654,7 @@ function koabudDetail() {
  <h2>Type defences</h2><p>Weak: Fire, Ice, Poison, Flying, Bug. Resists: Water, Electric, Grass, Ground. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
- <h2>Locations</h2><p>Starter Pokémon; wild availability undecided.</p><h2>Pokédex entry</h2><p>${escapeHTML(p.entry)}</p></div>`;
+ <h2>Locations</h2><p>Starter Pokémon; wild availability unknown.</p><h2>Pokédex entry</h2><p>${escapeHTML(p.entry)}</p></div>`;
 }
 
 const pages = {
