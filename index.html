@@ -1,12 +1,850 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Pokémon Opal Database</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon Opal Database</title>
+
+<style>
+
+/* WEBSITE COLOURS */
+:root {
+    --navy: #08182e;
+    --blue: #102b4e;
+    --light-blue: #245785;
+    --accent: #83d9eb;
+    --background: #edf2f7;
+    --white: #ffffff;
+    --text: #18283c;
+    --border: #d5dfeb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.logo {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 900;
+    margin: 0;
+}
+
+.opal {
+    background: linear-gradient(
+        120deg, #8be9fd, #ffffff, #b6a5ff, #75e6c1
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #b6cce5;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin: 10px 0 25px;
+}
+
+/* SEARCH BAR */
+
+.search-container {
+    max-width: 550px;
+    margin: auto;
+    position: relative;
+}
+
+#search {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #597a9e;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+#search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    color: var(--text);
+    text-align: left;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px #0003;
+    z-index: 100;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#search-results a,
+#search-results p {
+    display: block;
+    padding: 13px;
+    margin: 0;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+}
+
+#search-results a:hover {
+    background: #e4eef9;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--navy);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--accent);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 17px 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    background: var(--light-blue);
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+    color: var(--blue);
+}
+
+h2 {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.welcome {
+    background: linear-gradient(135deg, #102b4e, #245785);
+    color: white;
+    padding: 35px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    color: white;
+    margin-top: 0;
+}
+
+/* DATABASE CARDS */
+
+.database-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.database-card {
+    display: block;
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--light-blue);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.database-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #102b4e20;
+    border-top-color: var(--accent);
+}
+
+.database-card h3 {
+    margin: 10px 0;
+}
+
+.database-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.card-icon {
+    font-size: 28px;
+}
+
+/* DATABASE TABLES */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--blue);
+    color: white;
+    text-align: left;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+    background: #f3f6fa;
+}
+
+tbody tr:hover {
+    background: #e4eef9;
+}
+
+/* POKEMON TYPE LABELS */
+
+.type {
+    display: inline-block;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 80px;
+    text-align: center;
+}
+
+.normal   { background: #8d8d79; }
+.fire     { background: #e66d28; }
+.water    { background: #3976d3; }
+.electric { background: #b89b16; }
+.grass    { background: #569c35; }
+.ice      { background: #479fa8; }
+.fighting { background: #b8322b; }
+.poison   { background: #963ba1; }
+.ground   { background: #b58b45; }
+.flying   { background: #8272c8; }
+.psychic  { background: #e64d80; }
+.bug      { background: #829b21; }
+.rock     { background: #a38c32; }
+.ghost    { background: #65518c; }
+.dragon   { background: #6536d4; }
+.dark     { background: #55443c; }
+.steel    { background: #788895; }
+.fairy    { background: #c96b9b; }
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: #b6cce5;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 0 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+
+</style>
 </head>
+
 <body>
-    <h1>Pokémon Opal Database</h1>
-    <p>Welcome to the Orana Region!</p>
-    <p>Website currently under development.</p>
+
+<header>
+    <div class="logo">
+        POKÉMON <span class="opal">OPAL</span>
+    </div>
+
+    <div class="subtitle">
+        THE ORANA DATABASE
+    </div>
+
+    <div class="search-container">
+        <input
+            id="search"
+            type="search"
+            placeholder="Search Pokémon, trainers, items..."
+            autocomplete="off"
+            aria-label="Search the database"
+        >
+        <div id="search-results"></div>
+    </div>
+</header>
+
+<nav id="navigation"></nav>
+
+<main id="content"></main>
+
+<footer>
+    <p>Pokémon Opal Database | The Orana Region</p>
+    <p>An unofficial, non-commercial Pokémon fan project.</p>
+    <p>Pokémon belongs to its respective copyright holders.</p>
+</footer>
+
+<script>
+
+/* =====================================
+   WEBSITE SECTIONS
+   Edit these to change the homepage.
+===================================== */
+
+const sections = [
+    {
+        id: "pokedex",
+        name: "Pokédex",
+        icon: "📖",
+        description: "Discover every Pokémon in the Orana region."
+    },
+    {
+        id: "locations",
+        name: "Locations",
+        icon: "🗺️",
+        description: "Explore towns, cities, routes and wild encounters."
+    },
+    {
+        id: "trainers",
+        name: "Trainers",
+        icon: "👥",
+        description: "View trainer teams, levels and battle information."
+    },
+    {
+        id: "items",
+        name: "Items",
+        icon: "🎒",
+        description: "Discover items, their effects and locations."
+    },
+    {
+        id: "moves",
+        name: "Moves",
+        icon: "⚔️",
+        description: "Browse move types, power, accuracy and effects."
+    },
+    {
+        id: "abilities",
+        name: "Abilities",
+        icon: "✨",
+        description: "Explore Pokémon abilities and hidden abilities."
+    },
+    {
+        id: "gyms",
+        name: "Gym Leaders",
+        icon: "🏅",
+        description: "Challenge the eight gyms of Orana."
+    },
+    {
+        id: "elite-four",
+        name: "Elite Four",
+        icon: "🏆",
+        description: "Meet Orana's most powerful type specialists."
+    },
+    {
+        id: "evil-teams",
+        name: "Evil Teams",
+        icon: "🌑",
+        description: "Discover Team Eclipse and Team Mirage."
+    },
+    {
+        id: "mega",
+        name: "Mega Evolutions",
+        icon: "💎",
+        description: "Discover powerful Mega Evolution forms."
+    },
+    {
+        id: "walkthrough",
+        name: "Walkthrough",
+        icon: "🧭",
+        description: "Your guide to completing Pokémon Opal."
+    },
+    {
+        id: "downloads",
+        name: "Downloads",
+        icon: "⬇️",
+        description: "Game releases and development updates."
+    }
+];
+
+/* =====================================
+   CONFIRMED GAME DATA
+===================================== */
+
+const gyms = [
+    { number: 1, type: "Steel" },
+    { number: 2, type: "Poison" },
+    { number: 3, type: "Rock" },
+    { number: 4, type: "Ice" },
+    { number: 5, type: "Ground" },
+    { number: 6, type: "Fire" },
+    { number: 7, type: "Water" },
+    { number: 8, type: "Bug" }
+];
+
+const eliteFour = [
+    { type: "Normal" },
+    { type: "Electric" },
+    { type: "Grass" },
+    { type: "Dragon" }
+];
+
+const evilTeams = [
+    { name: "Team Eclipse", type: "Dark" },
+    { name: "Team Mirage", type: "Psychic" }
+];
+
+/* Future Pokémon, trainers and item data */
+
+const pokemon = [];
+const trainers = [];
+const locations = [];
+const items = [];
+const moves = [];
+const abilities = [];
+
+/* =====================================
+   HELPER FUNCTIONS
+===================================== */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]
+    );
+}
+
+function typeLabel(type) {
+    return `<span class="type ${escapeHTML(type.toLowerCase())}">
+        ${escapeHTML(type)}
+    </span>`;
+}
+
+function makeTable(headers, rows) {
+    return `
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        ${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map(row => `
+                        <tr>
+                            ${row.map(cell => `<td>${cell}</td>`).join("")}
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+/* =====================================
+   HOMEPAGE
+===================================== */
+
+function homepage() {
+    return `
+        <div class="welcome">
+            <h1>Welcome to the Orana Region!</h1>
+            <p>
+                Your complete guide to Pokémon Opal,
+                an original Pokémon adventure inspired
+                by Australia and New Zealand.
+            </p>
+            <p>
+                Explore our regional Pokédex, discover
+                new locations and prepare for your journey.
+            </p>
+        </div>
+
+        <h2>Explore the Database</h2>
+
+        <div class="database-grid">
+            ${sections.map(section => `
+                <a class="database-card" href="#${section.id}">
+                    <div class="card-icon">${section.icon}</div>
+                    <h3>${section.name}</h3>
+                    <p>${section.description}</p>
+                </a>
+            `).join("")}
+        </div>
+
+        <div class="panel" style="margin-top:25px">
+            <h2>Development News</h2>
+            <h3>Welcome to Pokémon Opal!</h3>
+            <p>
+                The Orana region is currently under development.
+                New Pokémon, locations, trainers and game
+                information will be added as development progresses.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h2>Region Overview</h2>
+            ${makeTable(
+                ["Category", "Information"],
+                [
+                    ["Game", "Pokémon Opal"],
+                    ["Region", "Orana"],
+                    ["Inspiration", "Australia and New Zealand"],
+                    ["Gyms", "8"],
+                    ["Elite Four", "4"],
+                    ["Evil Teams", "2"],
+                    ["Completed Pokémon", pokemon.length]
+                ]
+            )}
+        </div>
+    `;
+}
+
+/* =====================================
+   DATABASE PAGES
+===================================== */
+
+function gymPage() {
+    return `
+        <div class="panel">
+            <h1>Gym Leaders</h1>
+            <p>Orana's eight official gym specialities.</p>
+            ${makeTable(
+                ["Gym", "Type", "Leader", "Location", "Badge"],
+                gyms.map(gym => [
+                    gym.number,
+                    typeLabel(gym.type),
+                    "TBA",
+                    "TBA",
+                    "TBA"
+                ])
+            )}
+        </div>
+    `;
+}
+
+function elitePage() {
+    return `
+        <div class="panel">
+            <h1>Elite Four</h1>
+            <p>The strongest type specialists in Orana.</p>
+            ${makeTable(
+                ["Type", "Trainer", "Team"],
+                eliteFour.map(member => [
+                    typeLabel(member.type),
+                    "TBA",
+                    "TBA"
+                ])
+            )}
+        </div>
+    `;
+}
+
+function evilTeamPage() {
+    return `
+        <div class="panel">
+            <h1>Evil Teams</h1>
+            ${makeTable(
+                ["Organisation", "Type", "Leader"],
+                evilTeams.map(team => [
+                    escapeHTML(team.name),
+                    typeLabel(team.type),
+                    "TBA"
+                ])
+            )}
+        </div>
+    `;
+}
+
+function dataPage(title, description, data, fields) {
+    return `
+        <div class="panel">
+            <h1>${escapeHTML(title)}</h1>
+            <p>${escapeHTML(description)}</p>
+
+            ${data.length
+                ? makeTable(
+                    fields.map(field => field.label),
+                    data.map(entry => fields.map(field =>
+                        escapeHTML(entry[field.key])
+                    ))
+                )
+                : `<p>No entries have been added yet.
+                   Check back as development progresses!</p>`
+            }
+        </div>
+    `;
+}
+
+function pokedexPage() {
+    return dataPage(
+        "Regional Pokédex",
+        "Every Pokémon discovered in the Orana region.",
+        pokemon,
+        [
+            { key: "number", label: "No." },
+            { key: "name", label: "Pokémon" },
+            { key: "type", label: "Type" },
+            { key: "bst", label: "Base Stat Total" }
+        ]
+    );
+}
+
+function placeholderPage(section) {
+    return `
+        <div class="panel">
+            <h1>${section.name}</h1>
+            <p>${section.description}</p>
+            <p>This section is currently under development.</p>
+        </div>
+    `;
+}
+
+/* =====================================
+   NAVIGATION AND PAGE LOADING
+===================================== */
+
+const pages = {
+    home: homepage,
+    pokedex: pokedexPage,
+    gyms: gymPage,
+    "elite-four": elitePage,
+    "evil-teams": evilTeamPage,
+
+    trainers: () => dataPage(
+        "Trainers", "Trainer battle information.", trainers,
+        [
+            { key: "name", label: "Trainer" },
+            { key: "location", label: "Location" },
+            { key: "team", label: "Team" }
+        ]
+    ),
+
+    locations: () => dataPage(
+        "Locations", "Explore the Orana region.", locations,
+        [
+            { key: "name", label: "Location" },
+            { key: "encounters", label: "Wild Encounters" }
+        ]
+    ),
+
+    items: () => dataPage(
+        "Items", "The Pokémon Opal item database.", items,
+        [
+            { key: "name", label: "Item" },
+            { key: "effect", label: "Effect" },
+            { key: "location", label: "Location" }
+        ]
+    ),
+
+    moves: () => dataPage(
+        "Moves", "The Pokémon Opal move database.", moves,
+        [
+            { key: "name", label: "Move" },
+            { key: "type", label: "Type" },
+            { key: "power", label: "Power" },
+            { key: "accuracy", label: "Accuracy" }
+        ]
+    ),
+
+    abilities: () => dataPage(
+        "Abilities", "The Pokémon Opal ability database.", abilities,
+        [
+            { key: "name", label: "Ability" },
+            { key: "effect", label: "Effect" }
+        ]
+    )
+};
+
+function loadPage() {
+    const requested = location.hash.slice(1) || "home";
+    const section = sections.find(s => s.id === requested);
+    const page = section ? requested : "home";
+
+    document.getElementById("navigation").innerHTML =
+        `<a href="#home" class="${page === "home" ? "active" : ""}">
+            Home
+        </a>` +
+        sections.map(s => `
+            <a href="#${s.id}"
+               class="${page === s.id ? "active" : ""}">
+                ${s.name}
+            </a>
+        `).join("");
+
+    document.getElementById("content").innerHTML =
+        pages[page] ? pages[page]() : placeholderPage(section);
+
+    document.getElementById("search").value = "";
+    document.getElementById("search-results").innerHTML = "";
+
+    document.title =
+        (section ? section.name : "Home") +
+        " | Pokémon Opal Database";
+
+    window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", loadPage);
+
+/* =====================================
+   GLOBAL SEARCH ENGINE
+===================================== */
+
+const searchIndex = [
+    ...sections.map(s => ({
+        name: s.name,
+        detail: s.description,
+        page: s.id
+    })),
+
+    ...gyms.map(g => ({
+        name: `Gym ${g.number} - ${g.type}`,
+        detail: "Gym Leader",
+        page: "gyms"
+    })),
+
+    ...eliteFour.map(e => ({
+        name: `${e.type} Elite Four`,
+        detail: "Elite Four",
+        page: "elite-four"
+    })),
+
+    ...evilTeams.map(t => ({
+        name: t.name,
+        detail: `${t.type} type organisation`,
+        page: "evil-teams"
+    })),
+
+    ...[
+        [pokemon, "pokedex", "Pokémon"],
+        [trainers, "trainers", "Trainer"],
+        [locations, "locations", "Location"],
+        [items, "items", "Item"],
+        [moves, "moves", "Move"],
+        [abilities, "abilities", "Ability"]
+    ].flatMap(([entries, page, detail]) =>
+        entries.map(entry => ({
+            name: entry.name,
+            detail: detail,
+            page: page
+        }))
+    )
+];
+
+const search = document.getElementById("search");
+const results = document.getElementById("search-results");
+
+search.addEventListener("input", function() {
+    const query = this.value.trim().toLowerCase();
+
+    if (!query) {
+        results.innerHTML = "";
+        return;
+    }
+
+    const matches = searchIndex.filter(entry =>
+        (entry.name + " " + entry.detail)
+            .toLowerCase().includes(query)
+    );
+
+    results.innerHTML = matches.length
+        ? matches.slice(0, 20).map(entry => `
+            <a href="#${entry.page}">
+                <strong>${escapeHTML(entry.name)}</strong>
+                <br>
+                <small>${escapeHTML(entry.detail)}</small>
+            </a>
+        `).join("")
+        : "<p>No results found.</p>";
+});
+
+results.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+        search.value = "";
+        results.innerHTML = "";
+    }
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-container")) {
+        results.innerHTML = "";
+    }
+});
+
+search.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        results.innerHTML = "";
+    }
+
+    if (event.key === "Enter") {
+        const first = results.querySelector("a");
+        if (first) first.click();
+    }
+});
+
+loadPage();
+
+</script>
+
 </body>
 </html>
