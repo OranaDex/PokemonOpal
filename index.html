@@ -452,7 +452,7 @@ const evilTeams = [
 
 /* Future Pokémon, trainers and item data */
 
-const pokemon = [{"number": "001", "name": "Koabud", "type": "Grass", "bst": 310, "stats": [55, 60, 55, 40, 50, 50], "entry": "Koabud spends most of its day clinging to eucalyptus trees. The small buds growing on its body absorb sunlight, providing it with the energy needed to climb even the tallest trees.", "levels": [[1, "Scratch"], [1, "Growl"], [4, "Leafage"], [7, "Growth"], [10, "Absorb"], [13, "Low Kick"], [16, "Razor Leaf"], [19, "Leech Seed"], [22, "Mega Drain"], [25, "Headbutt"], [28, "Synthesis"], [31, "Seed Bomb"], [34, "Brick Break"], [37, "Giga Drain"], [40, "Bulk Up"], [43, "Wood Hammer"]], "egg": ["Yawn", "Mach Punch", "Drain Punch"], "tutor": ["Seed Bomb", "Synthesis", "Knock Off", "Low Kick", "Drain Punch", "Helping Hand", "Snore", "Covet", "Worry Seed"], "tm": ["Bullet Seed", "Energy Ball", "Giga Drain", "Grass Knot", "Grassy Terrain", "Seed Bomb", "Solar Beam", "Work Up", "Brick Break", "Bulk Up", "Low Sweep", "Rock Smash", "Protect", "Substitute", "Rest", "Sleep Talk", "Facade", "Endure", "Helping Hand", "Swift", "Take Down", "Fling", "Rock Tomb", "Light Screen", "Toxic"]}];
+const pokemon = [{"number": "001", "name": "Koabud", "type": "Grass", "bst": 310, "stats": [55, 60, 55, 40, 50, 50], "entry": "Koabud spends most of its day clinging to eucalyptus trees. The small buds growing on its body absorb sunlight, providing it with the energy needed to climb even the tallest trees.", "levels": [[1, "Scratch"], [1, "Growl"], [4, "Leafage"], [7, "Growth"], [10, "Absorb"], [13, "Low Kick"], [16, "Razor Leaf"], [19, "Leech Seed"], [22, "Mega Drain"], [25, "Headbutt"], [28, "Synthesis"], [31, "Seed Bomb"], [34, "Brick Break"], [37, "Giga Drain"], [40, "Bulk Up"], [43, "Wood Hammer"]], "egg": ["Yawn", "Mach Punch", "Drain Punch"], "tutor": ["Seed Bomb", "Synthesis", "Knock Off", "Low Kick", "Drain Punch", "Helping Hand", "Snore", "Covet", "Worry Seed"], "tm": ["Bullet Seed", "Energy Ball", "Giga Drain", "Grass Knot", "Grassy Terrain", "Seed Bomb", "Solar Beam", "Work Up", "Brick Break", "Bulk Up", "Low Sweep", "Rock Smash", "Protect", "Substitute", "Rest", "Sleep Talk", "Facade", "Endure", "Helping Hand", "Swift", "Take Down", "Fling", "Rock Tomb", "Light Screen", "Toxic"]}, {"number": "002", "name": "Koaleaf", "type": "Grass", "bst": 415, "stats": [75, 85, 80, 50, 70, 55], "entry": "Koaleaf strengthens its arms by climbing eucalyptus trees and swinging between branches. The leaves growing around its shoulders release a refreshing scent when it feels threatened.", "levels": [[1, "Scratch"], [1, "Growl"], [1, "Leafage"], [1, "Growth"], [10, "Absorb"], [13, "Low Kick"], [16, "Razor Leaf"], [20, "Leech Seed"], [24, "Mega Drain"], [28, "Headbutt"], [32, "Synthesis"], [36, "Seed Bomb"], [40, "Brick Break"], [44, "Giga Drain"], [48, "Bulk Up"], [52, "Wood Hammer"]], "egg": ["Yawn", "Mach Punch", "Drain Punch"], "tutor": ["Seed Bomb", "Synthesis", "Knock Off", "Low Kick", "Drain Punch", "Helping Hand", "Snore", "Covet", "Worry Seed"], "tm": ["Bullet Seed", "Energy Ball", "Giga Drain", "Grass Knot", "Grassy Terrain", "Seed Bomb", "Solar Beam", "Work Up", "Brick Break", "Bulk Up", "Low Sweep", "Rock Smash", "Protect", "Substitute", "Rest", "Sleep Talk", "Facade", "Endure", "Helping Hand", "Swift", "Take Down", "Fling", "Rock Tomb", "Light Screen", "Toxic"]}];
 const trainers = [];
 const locations = [];
 const items = [];
@@ -625,7 +625,7 @@ function dataPage(title, description, data, fields) {
 }
 
 function pokedexPage() {
- return `<div class="panel"><h1>Orana Pokédex</h1>${makeTable(['No.','Pokémon','Type','Total','HP','Atk','Def','SpA','SpD','Spe'],pokemon.map(p=>[p.number,`<a href="#koabud"><span class="party-icon" style="background-image:url(images/pokemon/KOABUD/icon.png)"></span>${escapeHTML(p.name)}</a>`,typeLabel(p.type),p.bst,...p.stats]))}</div>`;
+ return `<div class="panel"><h1>Orana Pokédex</h1>${makeTable(['No.','Pokémon','Type','Total','HP','Atk','Def','SpA','SpD','Spe'],pokemon.map(p=>[p.number,`<a href="#${p.name.toLowerCase()}"><span class="party-icon" style="background-image:url(images/pokemon/${p.name.toUpperCase()}/icon.png)"></span>${escapeHTML(p.name)}</a>`,typeLabel(p.type),p.bst,...p.stats]))}</div>`;
 }
 
 function placeholderPage(section) {
@@ -657,8 +657,24 @@ function koabudDetail() {
  <h2>Locations</h2><p>Starter Pokémon; wild availability unknown.</p><h2>Pokédex entry</h2><p>${escapeHTML(p.entry)}</p></div>`;
 }
 
+function koaleafDetail() {
+ const p = pokemon.find(x=>x.name==='Koaleaf');
+ return `<div class="panel"><a href="#pokedex">← Back to Pokédex</a><h1>#002 Koaleaf</h1><p>Koala + Leaf</p>${typeLabel('Grass')}
+ <div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith("icon") ? `<span role="img" aria-label="${n}" class="party-icon" style="background-image:url(images/pokemon/KOALEAF/${n}.png)"></span>` : `<img width="160" height="160" style="image-rendering:pixelated;max-width:100%" src="images/pokemon/KOALEAF/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div>
+ <h2>Pokédex data</h2>${makeTable(['Attribute','Value'],[['Orana No.','002'],['Species','Leaf Koala Pokémon'],['Height','0.8 m'],['Weight','16.5 kg'],['Ability','Overgrow'],['Hidden ability','None']])}
+ <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','2 Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','142'],['Growth rate','Medium Slow']])}
+ <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Grass'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
+ <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
+ <h2>Evolution</h2><p>Koabud → lvl 16 → Koaleaf → lvl 36 → Eucossal → Eucossalite → Mega Eucossal</p>
+ <h2>Type defences</h2><p>Weak: Fire, Ice, Poison, Flying, Bug. Resists: Water, Electric, Grass, Ground. No immunities.</p>
+ <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
+ ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
+ <h2>Locations</h2><p>Evolve Koabud at level 16; wild availability unknown.</p><h2>Pokédex entry</h2><p>${escapeHTML(p.entry)}</p></div>`;
+}
+
 const pages = {
     koabud: koabudDetail,
+    koaleaf: koaleafDetail,
     home: homepage,
     pokedex: pokedexPage,
     gyms: gymPage,
@@ -713,7 +729,7 @@ const pages = {
 function loadPage() {
     const requested = location.hash.slice(1) || "home";
     const section = sections.find(s => s.id === requested);
-    const page = requested === "koabud" ? "koabud" : section ? requested : "home";
+    const page = ["koabud","koaleaf"].includes(requested) ? requested : section ? requested : "home";
 
     document.getElementById("navigation").innerHTML =
         `<a href="#home" class="${page === "home" ? "active" : ""}">
@@ -721,7 +737,7 @@ function loadPage() {
         </a>` +
         sections.map(s => `
             <a href="#${s.id}"
-               class="${(page === s.id || (page === "koabud" && s.id === "pokedex")) ? "active" : ""}">
+               class="${(page === s.id || (["koabud","koaleaf"].includes(page) && s.id === "pokedex")) ? "active" : ""}">
                 ${s.name}
             </a>
         `).join("");
@@ -733,7 +749,7 @@ function loadPage() {
     document.getElementById("search-results").innerHTML = "";
 
     document.title =
-        (page === "koabud" ? "Koabud" : section ? section.name : "Home") +
+        (page === "koaleaf" ? "Koaleaf" : page === "koabud" ? "Koabud" : section ? section.name : "Home") +
         " | Pokémon Opal Database";
 
     window.scrollTo(0, 0);
@@ -781,7 +797,7 @@ const searchIndex = [
         entries.map(entry => ({
             name: entry.name,
             detail: detail,
-            page: entry.name === "Koabud" ? "koabud" : page
+            page: page === "pokedex" ? entry.name.toLowerCase() : page
         }))
     )
 ];
