@@ -453,6 +453,7 @@ const evilTeams = [
 /* Future Pokémon, trainers and item data */
 
 const pokemon = [{"number": "001", "name": "Koabud", "type": "Grass", "bst": 310, "stats": [55, 60, 55, 40, 50, 50], "entry": "Koabud spends most of its day clinging to eucalyptus trees. The small buds growing on its body absorb sunlight, providing it with the energy needed to climb even the tallest trees.", "levels": [[1, "Scratch"], [1, "Growl"], [4, "Leafage"], [7, "Growth"], [10, "Absorb"], [13, "Low Kick"], [16, "Razor Leaf"], [19, "Leech Seed"], [22, "Mega Drain"], [25, "Headbutt"], [28, "Synthesis"], [31, "Seed Bomb"], [34, "Brick Break"], [37, "Giga Drain"], [40, "Bulk Up"], [43, "Wood Hammer"]], "egg": ["Yawn", "Mach Punch", "Drain Punch"], "tutor": ["Seed Bomb", "Synthesis", "Knock Off", "Low Kick", "Drain Punch", "Helping Hand", "Snore", "Covet", "Worry Seed"], "tm": ["Bullet Seed", "Energy Ball", "Giga Drain", "Grass Knot", "Grassy Terrain", "Seed Bomb", "Solar Beam", "Work Up", "Brick Break", "Bulk Up", "Low Sweep", "Rock Smash", "Protect", "Substitute", "Rest", "Sleep Talk", "Facade", "Endure", "Helping Hand", "Swift", "Take Down", "Fling", "Rock Tomb", "Light Screen", "Toxic"]}, {"number": "002", "name": "Koaleaf", "type": "Grass", "bst": 415, "stats": [75, 85, 80, 50, 70, 55], "entry": "Koaleaf strengthens its arms by climbing eucalyptus trees and swinging between branches. The leaves growing around its shoulders release a refreshing scent when it feels threatened.", "levels": [[1, "Scratch"], [1, "Growl"], [1, "Leafage"], [1, "Growth"], [10, "Absorb"], [13, "Low Kick"], [16, "Razor Leaf"], [20, "Leech Seed"], [24, "Mega Drain"], [28, "Headbutt"], [32, "Synthesis"], [36, "Seed Bomb"], [40, "Brick Break"], [44, "Giga Drain"], [48, "Bulk Up"], [52, "Wood Hammer"]], "egg": ["Yawn", "Mach Punch", "Drain Punch"], "tutor": ["Seed Bomb", "Synthesis", "Knock Off", "Low Kick", "Drain Punch", "Helping Hand", "Snore", "Covet", "Worry Seed"], "tm": ["Bullet Seed", "Energy Ball", "Giga Drain", "Grass Knot", "Grassy Terrain", "Seed Bomb", "Solar Beam", "Work Up", "Brick Break", "Bulk Up", "Low Sweep", "Rock Smash", "Protect", "Substitute", "Rest", "Sleep Talk", "Facade", "Endure", "Helping Hand", "Swift", "Take Down", "Fling", "Rock Tomb", "Light Screen", "Toxic"]}, {"number": "003", "name": "Eucossal", "type": "Grass / Fighting", "bst": 535, "stats": [95, 120, 100, 65, 90, 65], "entry": "Eucossal protects the eucalyptus forests it calls home. Its powerful fists can shatter solid rock, yet it handles smaller Pok\u00e9mon with remarkable gentleness. The leaves covering its body grow thicker as it becomes stronger.", "levels": [[0, "Drain Punch"], [1, "Scratch"], [1, "Growl"], [1, "Leafage"], [1, "Growth"], [10, "Absorb"], [13, "Low Kick"], [16, "Razor Leaf"], [20, "Leech Seed"], [24, "Mega Drain"], [28, "Headbutt"], [32, "Synthesis"], [36, "Seed Bomb"], [42, "Brick Break"], [48, "Giga Drain"], [54, "Bulk Up"], [60, "Wood Hammer"], [66, "Hammer Arm"], [72, "Close Combat"]], "egg": ["Yawn", "Mach Punch", "Drain Punch"], "tutor": ["Seed Bomb", "Synthesis", "Knock Off", "Low Kick", "Drain Punch", "Helping Hand", "Snore", "Covet", "Worry Seed"], "tm": ["Bullet Seed", "Energy Ball", "Giga Drain", "Grass Knot", "Grassy Terrain", "Seed Bomb", "Solar Beam", "Work Up", "Brick Break", "Bulk Up", "Low Sweep", "Rock Smash", "Protect", "Substitute", "Rest", "Sleep Talk", "Facade", "Endure", "Helping Hand", "Swift", "Take Down", "Fling", "Rock Tomb", "Light Screen", "Toxic"]}];
+pokemon.push({"number": "004", "name": "Cindrill", "type": "Fire", "bst": 310, "stats": [45, 55, 45, 60, 40, 65], "entry": "Cindrill's frill is made entirely of fire. When it feels threatened or excited, the flames expand and burn more intensely, making it appear much larger than it actually is.", "levels": [[1, "Scratch"], [1, "Growl"], [4, "Ember"], [7, "Smokescreen"], [10, "Quick Attack"], [13, "Incinerate"], [16, "Flame Charge"], [19, "Bite"], [22, "Fire Fang"], [25, "Scary Face"], [28, "Flame Burst"], [31, "Slash"], [34, "Flamethrower"], [37, "Crunch"], [40, "Fire Spin"], [43, "Flare Blitz"]], "egg": ["Dragon Breath", "Ancient Power", "Counter"], "tutor": ["Heat Wave", "Snore", "Helping Hand", "Dragon Pulse"], "tm": ["Flamethrower", "Fire Blast", "Overheat", "Flame Charge", "Will-O-Wisp", "Sunny Day", "Protect", "Rest", "Sleep Talk", "Substitute", "Facade", "Swift", "Rock Tomb", "Dig", "Endure"]});
 const trainers = [];
 const locations = [];
 const items = [{name:"Eucossalite",effect:"Enables Mega Evolution for Eucossal",location:"Unknown"}];
@@ -688,9 +689,30 @@ function eucossalDetail() {
 }
 
 function megaPage(){return `<div class="panel"><h1>Mega Evolutions</h1>${makeTable(['No.','Pokémon','Type','BST'],[['M001','<a href="#mega-eucossal">Mega Eucossal</a>','Grass / Fighting',635]])}</div>`;}
-function megaEucossal(){return `<div class="panel"><a href="#mega">← Back to Mega Evolutions</a><h1>M001 Mega Eucossal</h1>${typeLabel('Grass')} ${typeLabel('Fighting')}<p>Ability: Iron Fist</p><div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith('icon')?`<span class="party-icon" style="background-image:url(images/pokemon/EUCOSSAL_1/${n}.png)"></span>`:`<img width="160" height="160" style="image-rendering:pixelated" src="images/pokemon/EUCOSSAL_1/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div><h2>Mega Stone</h2><img width="48" height="48" style="image-rendering:pixelated" src="images/items/EUCOSSALITE.png" alt="Eucossalite"><p><a href="#items">Eucossalite</a></p><h2>Base stats</h2>${makeTable(['Stat','Base','Mega','Change'],[['HP',95,95,0],['Attack',120,155,'+35'],['Defence',100,120,'+20'],['Sp. Atk',65,80,'+15'],['Sp. Def',90,115,'+25'],['Speed',65,70,'+5'],['Total',535,635,'+100']])}<h2>Evolution</h2><p><a href="#eucossal">Eucossal</a> → Eucossalite → <a href="#mega-eucossal">Mega Eucossal</a></p><h2>Locations</h2><p>Mega evolve Eucossal.</p><h2>How to Obtain Eucossalite</h2><p>Location currently unknown.</p></div>`;}
+function megaEucossal(){return `<div class="panel"><a href="#mega">← Back to Mega Evolutions</a><h1>M001 Mega Eucossal</h1>${typeLabel('Grass')} ${typeLabel('Fighting')}<p>Ability: Iron Fist</p><div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith('icon')?`<span class="party-icon" style="background-image:url(images/pokemon/EUCOSSAL_1/${n}.png)"></span>`:`<img width="160" height="160" style="image-rendering:pixelated" src="images/pokemon/EUCOSSAL_1/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div><h2>Mega Stone</h2><img width="48" height="48" style="image-rendering:pixelated" src="images/items/EUCOSSALITE.png" alt="Eucossalite"><p><a href="#eucossalite">Eucossalite</a></p><h2>Base stats</h2>${makeTable(['Stat','Base','Mega','Change'],[['HP',95,95,0],['Attack',120,155,'+35'],['Defence',100,120,'+20'],['Sp. Atk',65,80,'+15'],['Sp. Def',90,115,'+25'],['Speed',65,70,'+5'],['Total',535,635,'+100']])}<h2>Evolution</h2><p><a href="#eucossal">Eucossal</a> → Eucossalite → <a href="#mega-eucossal">Mega Eucossal</a></p><h2>Locations</h2><p>Mega evolve Eucossal.</p><h2>How to Obtain Eucossalite</h2><p>Location currently unknown.</p></div>`;}
 
+function cindrillDetail() {
+ const p = pokemon.find(x=>x.name==='Cindrill');
+ return `<div class="panel"><a href="#pokedex">← Back to Pokédex</a><h1>#004 Cindrill</h1><p>Cinder + Frill</p>${typeLabel('Fire')}
+ <div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith("icon") ? `<span role="img" aria-label="${n}" class="party-icon" style="background-image:url(images/pokemon/CINDRILL/${n}.png)"></span>` : `<img width="160" height="160" style="image-rendering:pixelated;max-width:100%" src="images/pokemon/CINDRILL/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div>
+ <h2>Pokédex data</h2>${makeTable(['Attribute','Value'],[['Orana No.','004'],['Species','Frill Lizard Pokémon'],['Height','0.5 m'],['Weight','6.5 kg'],['Ability','Blaze'],['Hidden ability','None']])}
+ <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','1 Speed'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','62'],['Growth rate','Medium Slow']])}
+ <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Monster, Dragon'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
+ <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
+ <h2>Evolution</h2><p>Cindrill → lvl 16 → Ignirill → lvl 36 → Blazill → Blazillite → Mega Blazill</p>
+ <h2>Type defences</h2><p>Weak: Water, Ground, Rock. Resists: Fire, Grass, Ice, Bug, Steel, Fairy. No immunities.</p>
+ <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
+ ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
+ <h2>Locations</h2><p>Starter Pokémon; wild availability unknown.</p><h2>Pokédex entry</h2><p>${escapeHTML(p.entry)}</p></div>`;
+}
+
+const itemCategories = ['Pokéballs','Berries','Held Items','Key Items','Healing Items','Mega Stones','General Items','TMs and HMs'];
+function itemHome(){return `<div class="panel"><h1>Items</h1><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">${itemCategories.map((n,i)=>`<a class="panel" href="#item-category-${i}" style="text-align:center">${n}</a>`).join('')}</div></div>`;}
+function itemCategory(i){return `<div class="panel"><a href="#items">← Items</a><h1>${itemCategories[i]}</h1>${i===5?'<a href="#eucossalite">Eucossalite</a>':'<p>No items added yet.</p>'}</div>`;}
+function stonePage(){return `<div class="panel"><a href="#item-category-5">← Mega Stones</a><h1>Eucossalite</h1><img src="images/items/EUCOSSALITE.png" width="48" height="48" style="image-rendering:pixelated"><p>Enables Mega Evolution for Eucossal.</p><h2>How to Obtain Eucossalite</h2><p>Location currently unknown.</p><a href="#mega-eucossal">Mega Eucossal</a></div>`;}
 const pages = {
+ cindrill: cindrillDetail, eucossalite: stonePage,
+
  mega: megaPage,
  "mega-eucossal": megaEucossal,
     koabud: koabudDetail,
@@ -719,14 +741,7 @@ const pages = {
         ]
     ),
 
-    items: () => dataPage(
-        "Items", "The Pokémon Opal item database.", items,
-        [
-            { key: "name", label: "Item" },
-            { key: "effect", label: "Effect" },
-            { key: "location", label: "Location" }
-        ]
-    ),
+    items: itemHome,
 
     moves: () => dataPage(
         "Moves", "The Pokémon Opal move database.", moves,
@@ -747,10 +762,11 @@ const pages = {
     )
 };
 
+itemCategories.forEach((_,i)=>pages["item-category-"+i]=()=>itemCategory(i));
 function loadPage() {
     const requested = location.hash.slice(1) || "home";
     const section = sections.find(s => s.id === requested);
-    const page = ["koabud","koaleaf","eucossal","mega-eucossal"].includes(requested) ? requested : section ? requested : "home";
+    const page = Object.prototype.hasOwnProperty.call(pages,requested) ? requested : section ? requested : "home";
 
     document.getElementById("navigation").innerHTML =
         `<a href="#home" class="${page === "home" ? "active" : ""}">
@@ -758,7 +774,7 @@ function loadPage() {
         </a>` +
         sections.map(s => `
             <a href="#${s.id}"
-               class="${(page === s.id || (page === "mega-eucossal" && s.id === "mega") || (["koabud","koaleaf","eucossal"].includes(page) && s.id === "pokedex")) ? "active" : ""}">
+               class="${(page === s.id || ((page.startsWith("item-category-") || page === "eucossalite") && s.id === "items") || (page === "mega-eucossal" && s.id === "mega") || (["koabud","koaleaf","eucossal","cindrill"].includes(page) && s.id === "pokedex")) ? "active" : ""}">
                 ${s.name}
             </a>
         `).join("");
@@ -819,7 +835,7 @@ const searchIndex = [
         entries.map(entry => ({
             name: entry.name,
             detail: detail,
-            page: page === "pokedex" ? entry.name.toLowerCase() : page
+            page: page === "pokedex" || page === "items" ? entry.name.toLowerCase() : page
         }))
     )
 ];
