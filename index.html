@@ -630,7 +630,7 @@ function dataPage(title, description, data, fields) {
 }
 
 function pokedexPage() {
- return `<div class="panel"><h1>Orana Pokédex</h1>${makeTable(['No.','Pokémon','Type','Total','HP','Atk','Def','SpA','SpD','Spe'],pokemon.map(p=>[p.number,`<a href="#${p.name.toLowerCase()}"><span class="party-icon" style="background-image:url(images/pokemon/${p.name.toUpperCase()}/icon.png)"></span>${escapeHTML(p.name)}</a>`,p.type.split(" / ").map(typeLabel).join(" "),p.bst,...p.stats]))}</div>`;
+ return `<div class="panel"><h1>Orana Pokédex</h1><p>8 Pokémon registered</p>${makeTable(['No.','Pokémon','Type','Total','HP','Atk','Def','SpA','SpD','Spe'],pokemon.map(p=>[p.number,`<a href="#${p.name.toLowerCase()}"><span class="party-icon" style="background-image:url(images/pokemon/${p.name.toUpperCase()}/icon.png)"></span>${escapeHTML(p.name)}</a>`,p.type.split(" / ").map(typeLabel).join(" "),p.bst,...p.stats]))}</div>`;
 }
 
 function placeholderPage(section) {
@@ -727,7 +727,7 @@ function platyplashDetail() {
 }
 function toxipusDetail() {
  const p = pokemon.find(x=>x.name==='Toxipus');
- return `<div class="panel"><a href="#pokedex">← Back to Pokédex</a><h1>#008 Toxipus</h1><p>Toxic + Platypus</p>${typeLabel('Water / Poison')}
+ return `<div class="panel"><a href="#pokedex">← Back to Pokédex</a><h1>#008 Toxipus</h1><p>Toxic + Platypus</p>${typeLabel('Water')} ${typeLabel('Poison')}
  <div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith("icon") ? `<span role="img" aria-label="${n}" class="party-icon" style="background-image:url(images/pokemon/TOXIPUS/${n}.png)"></span>` : `<img width="160" height="160" style="image-rendering:pixelated;max-width:100%" src="images/pokemon/TOXIPUS/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div>
  <h2>Pokédex data</h2>${makeTable(['Attribute','Value'],[['Orana No.','008'],['Species','Venom Spur Pokémon'],['Length','0.8 m'],['Weight','12.5 kg'],['Ability','Torrent'],['Hidden ability','None']])}
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','2 Special Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','142'],['Growth rate','Parabolic']])}
