@@ -656,7 +656,7 @@ function koabudDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','1 Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','62'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Grass'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Koabud → lvl 16 → Koaleaf → lvl 36 → Eucossal → Eucossalite → <a href="#mega-eucossal">Mega Eucossal</a></p>
+ <h2>Evolution</h2><p><a href="#koabud">Koabud</a> → lvl 16 → <a href="#koaleaf">Koaleaf</a> → lvl 36 → <a href="#eucossal">Eucossal</a> → <a href="#eucossalite">Eucossalite</a> → <a href="#mega-eucossal">Mega Eucossal</a></p>
  <h2>Type defences</h2><p>Weak: Fire, Ice, Poison, Flying, Bug. Resists: Water, Electric, Grass, Ground. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -671,7 +671,7 @@ function koaleafDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','2 Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','142'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Grass'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Koabud → lvl 16 → Koaleaf → lvl 36 → Eucossal → Eucossalite → <a href="#mega-eucossal">Mega Eucossal</a></p>
+ <h2>Evolution</h2><p><a href="#koabud">Koabud</a> → lvl 16 → <a href="#koaleaf">Koaleaf</a> → lvl 36 → <a href="#eucossal">Eucossal</a> → <a href="#eucossalite">Eucossalite</a> → <a href="#mega-eucossal">Mega Eucossal</a></p>
  <h2>Type defences</h2><p>Weak: Fire, Ice, Poison, Flying, Bug. Resists: Water, Electric, Grass, Ground. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -686,7 +686,7 @@ function eucossalDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','3 Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','239'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Grass'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Koabud → lvl 16 → Koaleaf → lvl 36 → Eucossal → Eucossalite → <a href="#mega-eucossal">Mega Eucossal</a></p>
+ <h2>Evolution</h2><p><a href="#koabud">Koabud</a> → lvl 16 → <a href="#koaleaf">Koaleaf</a> → lvl 36 → <a href="#eucossal">Eucossal</a> → <a href="#eucossalite">Eucossalite</a> → <a href="#mega-eucossal">Mega Eucossal</a></p>
  <h2>Type defences</h2><p>4× weakness: Flying. 2× weaknesses: Fire, Ice, Poison, Psychic, Fairy. Resists: Water, Electric, Grass, Ground, Rock, Dark. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -705,7 +705,7 @@ function cindrillDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','1 Speed'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','62'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Monster, Dragon'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Cindrill → lvl 16 → Ignirill → lvl 36 → Blazill → Blazillite → Mega Blazill</p>
+ <h2>Evolution</h2><p><a href="#cindrill">Cindrill</a> → lvl 16 → <a href="#ignirill">Ignirill</a> → lvl 36 → <a href="#blazill">Blazill</a> → <a href="#blazillite">Blazillite</a> → <a href="#mega-blazill">Mega Blazill</a></p>
  <h2>Type defences</h2><p>Weak: Water, Ground, Rock. Resists: Fire, Grass, Ice, Bug, Steel, Fairy. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -720,7 +720,7 @@ function platyplashDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','1 Special Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','62'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Water 1'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Platyplash → lvl 16 → Toxipus → lvl 36 → Venopus → <a href="#venopusite">Venopusite</a> → <a href="#mega-venopus">Mega Venopus</a></p>
+ <h2>Evolution</h2><p><a href="#platyplash">Platyplash</a> → lvl 16 → <a href="#toxipus">Toxipus</a> → lvl 36 → <a href="#venopus">Venopus</a> → <a href="#venopusite">Venopusite</a> → <a href="#mega-venopus">Mega Venopus</a></p>
  <h2>Type defences</h2><p>Weak: Electric, Grass. Resists: Fire, Water, Ice, Steel. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -734,7 +734,7 @@ function toxipusDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','2 Special Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','142'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Water 1'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Platyplash → lvl 16 → Toxipus → lvl 36 → Venopus → <a href="#venopusite">Venopusite</a> → <a href="#mega-venopus">Mega Venopus</a></p>
+ <h2>Evolution</h2><p><a href="#platyplash">Platyplash</a> → lvl 16 → <a href="#toxipus">Toxipus</a> → lvl 36 → <a href="#venopus">Venopus</a> → <a href="#venopusite">Venopusite</a> → <a href="#mega-venopus">Mega Venopus</a></p>
  <h2>Type defences</h2><p>Weak: Electric, Ground, Psychic. Resists: Fire, Water, Ice, Steel, Fighting, Poison, Bug, Fairy. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -749,7 +749,7 @@ function venopusDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','3 Special Attack'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','239'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Field, Water 1'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Platyplash → lvl 16 → Toxipus → lvl 36 → Venopus → <a href="#venopusite">Venopusite</a> → <a href="#mega-venopus">Mega Venopus</a></p>
+ <h2>Evolution</h2><p><a href="#platyplash">Platyplash</a> → lvl 16 → <a href="#toxipus">Toxipus</a> → lvl 36 → <a href="#venopus">Venopus</a> → <a href="#venopusite">Venopusite</a> → <a href="#mega-venopus">Mega Venopus</a></p>
  <h2>Type defences</h2><p>Weak: Electric, Ground, Psychic. Resists: Fire, Water, Ice, Steel, Fighting, Poison, Bug, Fairy. No immunities.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -764,7 +764,7 @@ function ignirillDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','2 Speed'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','142'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Monster, Dragon'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Cindrill → lvl 16 → Ignirill → lvl 36 → Blazill → Blazillite → Mega Blazill</p>
+ <h2>Evolution</h2><p><a href="#cindrill">Cindrill</a> → lvl 16 → <a href="#ignirill">Ignirill</a> → lvl 36 → <a href="#blazill">Blazill</a> → <a href="#blazillite">Blazillite</a> → <a href="#mega-blazill">Mega Blazill</a></p>
  <h2>Type defences</h2><p>Weak: Water (4×), Ground (2×). Resists: Fire, Poison, Bug, Steel, Fairy. Immune: Electric.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
@@ -778,7 +778,7 @@ function blazillDetail() {
  <h2>Training</h2>${makeTable(['Attribute','Value'],[['EV yield','3 Speed'],['Catch rate','45'],['Base friendship','50'],['Base Exp.','239'],['Growth rate','Parabolic']])}
  <h2>Breeding</h2>${makeTable(['Attribute','Value'],[['Egg groups','Monster, Dragon'],['Gender','87.5% male, 12.5% female'],['Egg cycles','20']])}
  <h2>Base stats</h2>${makeTable(['Stat','Value'],['HP','Attack','Defence','Sp. Attack','Sp. Defence','Speed','Total'].map((n,i)=>[n,[...p.stats,p.bst][i]]))}
- <h2>Evolution</h2><p>Cindrill → lvl 16 → Ignirill → lvl 36 → Blazill → Blazillite → Mega Blazill</p>
+ <h2>Evolution</h2><p><a href="#cindrill">Cindrill</a> → lvl 16 → <a href="#ignirill">Ignirill</a> → lvl 36 → <a href="#blazill">Blazill</a> → <a href="#blazillite">Blazillite</a> → <a href="#mega-blazill">Mega Blazill</a></p>
  <h2>Type defences</h2><p>Weak: Water (4×), Ground (2×). Resists: Fire, Poison, Bug, Steel, Fairy. Immune: Electric.</p>
  <h2>Level-up moves</h2>${makeTable(['Level','Move'],p.levels)}
  ${[['Egg moves',p.egg],['Move tutor',p.tutor],['TM moves',p.tm]].map(([title,moves])=>`<h2>${title}</h2>${makeTable(['Move'],moves.map(m=>[m]))}`).join('')}
