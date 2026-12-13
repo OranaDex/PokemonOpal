@@ -690,8 +690,9 @@ function eucossalDetail() {
  <h2>Locations</h2><p>Evolve Koaleaf at level 36; wild availability unknown.</p><h2>Pokédex entry</h2><p>${escapeHTML(p.entry)}</p></div>`;
 }
 
-function megaPage(){return `<div class="panel"><h1>Mega Evolutions</h1>${makeTable(['No.','Pokémon','Type','BST'],[['M001','<a href="#mega-eucossal">Mega Eucossal</a>','Grass / Fighting',635]])}</div>`;}
+function megaPage(){return `<div class="panel"><h1>Mega Evolutions</h1>${makeTable(['No.','Pokémon','Type','BST'],[['M001','<a href="#mega-eucossal">Mega Eucossal</a>','Grass / Fighting',635],['M002','<a href="#mega-blazill">Mega Blazill</a>','Fire / Dragon',635]])}</div>`;}
 function megaEucossal(){return `<div class="panel"><a href="#mega">← Back to Mega Evolutions</a><h1>M001 Mega Eucossal</h1>${typeLabel('Grass')} ${typeLabel('Fighting')}<p>Ability: Iron Fist</p><div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith('icon')?`<span class="party-icon" style="background-image:url(images/pokemon/EUCOSSAL_1/${n}.png)"></span>`:`<img width="160" height="160" style="image-rendering:pixelated" src="images/pokemon/EUCOSSAL_1/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div><h2>Mega Stone</h2><img width="48" height="48" style="image-rendering:pixelated" src="images/items/EUCOSSALITE.png" alt="Eucossalite"><p><a href="#eucossalite">Eucossalite</a></p><h2>Base stats</h2>${makeTable(['Stat','Base','Mega','Change'],[['HP',95,95,0],['Attack',120,155,'+35'],['Defence',100,120,'+20'],['Sp. Atk',65,80,'+15'],['Sp. Def',90,115,'+25'],['Speed',65,70,'+5'],['Total',535,635,'+100']])}<h2>Evolution</h2><p><a href="#eucossal">Eucossal</a> → Eucossalite → <a href="#mega-eucossal">Mega Eucossal</a></p><h2>Locations</h2><p>Mega evolve Eucossal.</p><h2>How to Obtain Eucossalite</h2><p>Location currently unknown.</p></div>`;}
+function megaBlazill(){return `<div class="panel"><a href="#mega">← Back to Mega Evolutions</a><h1>M002 Mega Blazill</h1>${typeLabel('Fire')} ${typeLabel('Dragon')}<p>Ability: Adaptability</p><div style="display:flex;flex-wrap:wrap;gap:20px">${['front','front_shiny','back','back_shiny','icon','icon_shiny'].map(n=>`<div>${n.startsWith('icon')?`<span class="party-icon" style="background-image:url(images/pokemon/BLAZILL_1/${n}.png)"></span>`:`<img width="160" height="160" style="image-rendering:pixelated" src="images/pokemon/BLAZILL_1/${n}.png" alt="${n}">`}<p>${n.replaceAll('_',' ')}</p></div>`).join('')}</div><p>Length: 4.2 m · Weight: 82.5 kg</p><h2>Mega Stone</h2><img width="48" height="48" style="image-rendering:pixelated" src="images/items/BLAZILLITE.png" alt="Blazillite"><p><a href="#blazillite">Blazillite</a></p><h2>Base stats</h2>${makeTable(['Stat','Base','Mega','Change'],[['HP',75,75,0],['Attack',95,120,'+25'],['Defence',70,85,'+15'],['Sp. Atk',100,125,'+25'],['Sp. Def',65,80,'+15'],['Speed',130,150,'+20'],['Total',535,635,'+100']])}<h2>Evolution</h2><p><a href="#blazill">Blazill</a> → Blazillite → <a href="#mega-blazill">Mega Blazill</a></p><h2>Locations</h2><p>Mega evolve Blazill.</p><h2>How to Obtain Blazillite</h2><p>Location currently unknown.</p><h2>Pokédex entry</h2><p>The energy of Mega Evolution awakens Blazill’s dormant draconic power. Its flames form enormous wings, allowing it to travel at extraordinary speeds while leaving trails of scorching fire behind it.</p></div>`;}
 
 function cindrillDetail() {
  const p = pokemon.find(x=>x.name==='Cindrill');
@@ -739,10 +740,11 @@ function blazillDetail() {
 
 const itemCategories = ['Pokéballs','Berries','Held Items','Key Items','Healing Items','Mega Stones','General Items','TMs and HMs'];
 function itemHome(){return `<div class="panel"><h1>Items</h1><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">${itemCategories.map((n,i)=>`<a class="panel" href="#item-category-${i}" style="text-align:center">${n}</a>`).join('')}</div></div>`;}
-function itemCategory(i){return `<div class="panel"><a href="#items">← Items</a><h1>${itemCategories[i]}</h1>${i===5?'<a href="#eucossalite">Eucossalite</a>':'<p>No items added yet.</p>'}</div>`;}
+function itemCategory(i){return `<div class="panel"><a href="#items">← Items</a><h1>${itemCategories[i]}</h1>${i===5?'<a href="#eucossalite">Eucossalite</a><p><a href="#blazillite">Blazillite</a></p>':'<p>No items added yet.</p>'}</div>`;}
 function stonePage(){return `<div class="panel"><a href="#item-category-5">← Mega Stones</a><h1>Eucossalite</h1><img src="images/items/EUCOSSALITE.png" width="48" height="48" style="image-rendering:pixelated"><p>Enables Mega Evolution for Eucossal.</p><h2>How to Obtain Eucossalite</h2><p>Location currently unknown.</p><a href="#mega-eucossal">Mega Eucossal</a></div>`;}
+function blazillitePage(){return `<div class="panel"><a href="#item-category-5">← Mega Stones</a><h1>Blazillite</h1><img src="images/items/BLAZILLITE.png" width="48" height="48" style="image-rendering:pixelated"><p>Enables Mega Evolution for Blazill.</p><h2>How to Obtain Blazillite</h2><p>Location currently unknown.</p><a href="#mega-blazill">Mega Blazill</a></div>`;}
 const pages = {
- cindrill: cindrillDetail, ignirill: ignirillDetail, blazill: blazillDetail, eucossalite: stonePage,
+ cindrill: cindrillDetail, ignirill: ignirillDetail, blazill: blazillDetail, eucossalite: stonePage, blazillite: blazillitePage, "mega-blazill": megaBlazill,
 
  mega: megaPage,
  "mega-eucossal": megaEucossal,
@@ -805,7 +807,7 @@ function loadPage() {
         </a>` +
         sections.map(s => `
             <a href="#${s.id}"
-               class="${(page === s.id || ((page.startsWith("item-category-") || page === "eucossalite") && s.id === "items") || (page === "mega-eucossal" && s.id === "mega") || (["koabud","koaleaf","eucossal","cindrill","ignirill","blazill"].includes(page) && s.id === "pokedex")) ? "active" : ""}">
+               class="${(page === s.id || ((page.startsWith("item-category-") || ["eucossalite","blazillite"].includes(page)) && s.id === "items") || (["mega-eucossal","mega-blazill"].includes(page) && s.id === "mega") || (["koabud","koaleaf","eucossal","cindrill","ignirill","blazill"].includes(page) && s.id === "pokedex")) ? "active" : ""}">
                 ${s.name}
             </a>
         `).join("");
@@ -830,6 +832,7 @@ window.addEventListener("hashchange", loadPage);
 ===================================== */
 
 const searchIndex = [
+{name:"Mega Blazill",detail:"M002 Mega Evolution",page:"mega-blazill"},{name:"Blazillite",detail:"Mega Stone",page:"blazillite"},
  {name:"Mega Eucossal",detail:"M001 Mega Evolution",page:"mega-eucossal"},
     ...sections.map(s => ({
         name: s.name,
