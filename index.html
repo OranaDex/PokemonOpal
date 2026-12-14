@@ -305,6 +305,11 @@ footer {
 .party-icon { display:inline-block; width:64px; height:64px; image-rendering:pixelated; vertical-align:middle; animation:party-bob .8s steps(1,end) infinite; }
 @keyframes party-bob { 0% {background-position:0 0;} 50% {background-position:-64px 0;} }
 @media (prefers-reduced-motion:reduce) {.party-icon {animation:none;}}
+
+.dex-neighbours { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+.dex-neighbours > div:last-child { text-align:right; }
+.dex-step { display:inline-block; padding:9px 12px; border:1px solid currentColor; border-radius:8px; text-decoration:none; font-weight:600; }
+.dex-step:hover, .dex-step:focus-visible { text-decoration:underline; }
 </style>
 </head>
 
@@ -858,6 +863,21 @@ function earlyMegaDetail(m){return `<div class="panel"><a href="#mega">← Back 
 earlyPokemon.forEach(p=>pages[p.name.toLowerCase()]=()=>earlyDetail(p));
 earlyMegas.forEach(m=>{pages['mega-'+m.base.toLowerCase()]=()=>earlyMegaDetail(m);pages[m.stone.toLowerCase()]=()=>`<div class="panel"><a href="#item-category-5">← Mega Stones</a><h1>${m.stone}</h1><p>Sprite pending.</p><p>Enables Mega Evolution for ${m.base}.</p><h2>How to Obtain ${m.stone}</h2><p>Location currently unknown.</p><a href="#mega-${m.base.toLowerCase()}">${m.name}</a></div>`;});
 
+function dexNavigation(page) {
+    const regular = pokemon.map(p => ({number:p.number,name:p.name,route:p.name.toLowerCase()}));
+    const megas = [
+        {number:'M001',name:'Mega Eucossal',route:'mega-eucossal'},
+        {number:'M002',name:'Mega Blazill',route:'mega-blazill'},
+        {number:'M003',name:'Mega Venopus',route:'mega-venopus'},
+        ...earlyMegas.map(m=>({number:m.number,name:m.name,route:'mega-'+m.base.toLowerCase()}))
+    ];
+    const entries = (page.startsWith('mega-') ? megas : regular).sort((a,b)=>a.number.localeCompare(b.number,undefined,{numeric:true}));
+    const i = entries.findIndex(p=>p.route===page);
+    if(i<0) return '';
+    const link = (p,prev) => p ? `<a class="dex-step" href="#${p.route}" rel="${prev?'prev':'next'}">${prev?'← ':''}${p.number.startsWith('M')?'':'#'}${escapeHTML(p.number)} ${escapeHTML(p.name)}${prev?'':' →'}</a>` : '';
+    return `<nav class="dex-neighbours" aria-label="Pokédex navigation"><div>${link(entries[i-1],true)}</div><div>${link(entries[i+1],false)}</div></nav>`;
+}
+
 function loadPage() {
     const requested = location.hash.slice(1) || "home";
     const section = sections.find(s => s.id === requested);
@@ -876,6 +896,8 @@ function loadPage() {
 
     document.getElementById("content").innerHTML =
         pages[page] ? pages[page]() : placeholderPage(section);
+    const neighbours = dexNavigation(page);
+    if(neighbours) document.querySelector('#content .panel').insertAdjacentHTML('afterbegin',neighbours);
 
     document.getElementById("search").value = "";
     document.getElementById("search-results").innerHTML = "";
