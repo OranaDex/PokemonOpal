@@ -306,10 +306,11 @@ footer {
 @keyframes party-bob { 0% {background-position:0 0;} 50% {background-position:-64px 0;} }
 @media (prefers-reduced-motion:reduce) {.party-icon {animation:none;}}
 
-.dex-neighbours { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+.dex-neighbours { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:16px; background:var(--navy); border:0; border-radius:10px; overflow:hidden; }
 .dex-neighbours > div:last-child { text-align:right; }
-.dex-step { display:inline-block; padding:9px 12px; border:1px solid currentColor; border-radius:8px; text-decoration:none; font-weight:600; }
-.dex-step:hover, .dex-step:focus-visible { text-decoration:underline; }
+.dex-neighbours a.dex-step { display:inline-block; padding:12px 16px; border:0; border-radius:0; text-decoration:none; font-weight:600; color:var(--white); transition:background-color .15s ease; }
+.dex-neighbours a.dex-step:hover, .dex-neighbours a.dex-step:focus-visible { background:var(--light-blue); text-decoration:none; }
+.dex-neighbours a.dex-step:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
 </style>
 </head>
 
